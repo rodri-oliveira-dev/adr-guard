@@ -27,11 +27,13 @@ WORKDIR /workspace
 
 # Impact analysis invokes the bounded local Git CLI. The runtime remains
 # non-root and the Action mounts consumer repositories read-only.
-# Always upgrade inherited zlib for CVE-2026-4738 (fixed in 1.4-r0).
+# Upgrade inherited zlib and BusyBox packages for published security fixes.
+# BusyBox CVE-2026-140044 is fixed in Alpine 3.24 by 1.37.0-r32.
 # Alpine security updates replace exact -rN package revisions. Upgrade at build
 # time to avoid stale constraints while retaining explicit Alpine base versions.
 # hadolint ignore=DL3018
-RUN apk add --no-cache --upgrade git zlib
+RUN apk upgrade --no-cache \
+    && apk add --no-cache git
 
 LABEL org.opencontainers.image.title="ADR Guard" \
       org.opencontainers.image.description="A .NET CLI for validating, maintaining, reviewing, analyzing impact, and verifying ADR-backed architectural drift." \
