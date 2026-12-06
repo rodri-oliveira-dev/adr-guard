@@ -4,7 +4,7 @@ body:
     attributes:
       value: |
         Ask the ADR Guard community for installation, configuration, or integration help.
-        Check the [documentation](https://rodri-oliveira-dev.github.io/adr-guard/) and existing discussions first.
+        Check the [documentation](https://rodrioliveira.com/adr-guard/) and existing discussions first.
         For reproducible defects, open a [bug report](https://github.com/rodri-oliveira-dev/adr-guard/issues/new/choose).
         Never post API keys, access tokens, credentials, private ADR content, or unsanitized logs. Report vulnerabilities privately using [SECURITY.md](https://github.com/rodri-oliveira-dev/adr-guard/blob/main/SECURITY.md).
   - type: dropdown
