@@ -21,7 +21,7 @@ jobs:
       - name: Resolve dependency security fixes
         run: |
           cp package-lock.json /tmp/adr-lock-before.json
-          npm pkg set overrides.cross-spawn=7.1.1 overrides.glob=14.0.6 overrides.minimatch=11.0.8
+          npm pkg set overrides.cross-spawn=7.1.1 overrides.glob=14.0.6 overrides.minimatch=11.0.10
           npm install --package-lock-only --ignore-scripts --no-audit
           node --input-type=module <<'JS'
           import fs from 'node:fs';
