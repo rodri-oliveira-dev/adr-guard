@@ -9,7 +9,7 @@
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
 [![License](https://img.shields.io/github/license/rodri-oliveira-dev/adr-guard)](LICENSE)
 
-[Português (Brasil)](README.pt-BR.md) · [Documentation portal](https://rodri-oliveira-dev.github.io/adr-guard/) · [Markdown documentation](docs/index.md) · [Changelog](CHANGELOG.md) · [Accessibility](ACCESSIBILITY.md#english)
+[Português (Brasil)](README.pt-BR.md) · [Documentation portal](https://rodrioliveira.com/adr-guard/) · [Markdown documentation](docs/index.md) · [Changelog](CHANGELOG.md) · [Accessibility](ACCESSIBILITY.md#english)
 
 **Understand architectural decisions. Record the reasoning. Keep the history trustworthy.**
 
@@ -122,7 +122,7 @@ The [published ADR Guard for VS Code extension](https://marketplace.visualstudio
 
 ![ADR Guard visual list in the VS Code Extension Development Host](website/public/images/vscode/adr-list.png)
 
-See the [extension source and installation guide](extensions/vscode/README.md) and the portal's [VS Code Visual Guide](https://rodri-oliveira-dev.github.io/adr-guard/product/vscode-visual-guide/) for the complete interface walkthrough.
+See the [extension source and installation guide](extensions/vscode/README.md) and the portal's [VS Code Visual Guide](https://rodrioliveira.com/adr-guard/product/vscode-visual-guide/) for the complete interface walkthrough.
 
 Structured ADR creation and editing are implemented for trusted visual clients such as the VS Code extension. A compatible CLI from the 1.7.0 line exposes `new <directory> --form` and `edit <file> --form` as versioned JSON stdin/stdout contracts; they are not interactive terminal forms. The traditional `new --title` workflow remains the human-facing command-line path, including constrained custom templates. See the [creation guide](docs/creation.md), [CLI contract reference](docs/cli-reference.md), and [extension guide](extensions/vscode/README.md). Confirm that both the CLI and extension versions providing the visual forms have been published before relying on them.
 
