@@ -1,9 +1,9 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 
-const siteUrl = 'https://rodri-oliveira-dev.github.io/adr-guard/';
+const siteUrl = 'https://rodrioliveira.com/adr-guard/';
 const repositoryUrl = 'https://github.com/rodri-oliveira-dev/adr-guard';
 const imageUrl = `${siteUrl}social-preview-v2.png`;
-const authorId = 'https://rodri-oliveira-dev.github.io/#person';
+const authorId = 'https://rodrioliveira.com/#person';
 
 const sectionNames: Record<string, Record<string, string>> = {
   adoption: { en: 'Team adoption', 'pt-BR': 'Adoção em equipe' },
@@ -99,7 +99,7 @@ export const onRequest = defineRouteMiddleware((context) => {
         url: canonical,
         inLanguage: route.lang,
         image: imageUrl,
-        author: { '@type': 'Person', '@id': authorId, name: 'Rodrigo de Oliveira', url: 'https://rodri-oliveira-dev.github.io/' },
+        author: { '@type': 'Person', '@id': authorId, name: 'Rodrigo de Oliveira', url: 'https://rodrioliveira.com/' },
         isPartOf: { '@id': `${siteUrl}#website` },
         about: { '@id': `${siteUrl}#software` }
       }
