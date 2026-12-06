@@ -76,7 +76,7 @@ Documentation is part of the change, not a separate follow-up task.
 - Distinguish changes in the development branch from versions **actually published** to NuGet, registries, the VS Code Marketplace, or GitHub Releases.
 - Add an ADR only for a durable architectural decision with meaningful alternatives and consequences. Do not add an ADR for routine implementation details.
 
-See the [documentation portal](https://rodri-oliveira-dev.github.io/adr-guard/), [compatibility matrix](docs/compatibility.md), [English README](README.md), and [Brazilian Portuguese README](README.pt-BR.md).
+See the [documentation portal](https://rodrioliveira.com/adr-guard/), [compatibility matrix](docs/compatibility.md), [English README](README.md), and [Brazilian Portuguese README](README.pt-BR.md).
 
 ## Submit a pull request
 
