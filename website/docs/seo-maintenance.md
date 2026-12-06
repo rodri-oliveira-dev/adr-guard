@@ -1,6 +1,6 @@
 # SEO and discoverability maintenance
 
-The ADR Guard portal is a static Astro + Starlight site published at `https://rodri-oliveira-dev.github.io/adr-guard/`. English is the default locale and Brazilian Portuguese is served under `/pt-br/`.
+The ADR Guard portal is a static Astro + Starlight site published at `https://rodrioliveira.com/adr-guard/`. English is the default locale and Brazilian Portuguese is served under `/pt-br/`.
 
 ## Architecture
 
@@ -49,11 +49,11 @@ The portal can be publicly deployed and crawlable without being discovered or in
 
 1. **Published:** GitHub Pages serves the production build.
 2. **Crawlable:** robots directives, status codes, links, and canonical metadata allow crawling.
-3. **Sitemap submitted:** a verified Search Console or Bing Webmaster Tools property has received `https://rodri-oliveira-dev.github.io/adr-guard/sitemap-index.xml`.
+3. **Sitemap submitted:** a verified Search Console or Bing Webmaster Tools property has received `https://rodrioliveira.com/adr-guard/sitemap-index.xml`.
 4. **Discovered:** the service reports that it knows the URL.
 5. **Indexed:** URL Inspection or the indexing reports explicitly confirm inclusion.
 
-Because the portal shares `rodri-oliveira-dev.github.io` with the portfolio, domain/URL-prefix ownership and the effective root `robots.txt` belong to the host owner. Verify an appropriate property in Google Search Console and Bing Webmaster Tools, submit the sitemap, inspect representative EN and pt-BR URLs, and monitor excluded pages, crawl errors, selected canonicals, and localized variants. Do not claim indexing until those services provide evidence.
+Because the portal shares `rodrioliveira.com` with the portfolio, domain/URL-prefix ownership and the effective root `robots.txt` belong to the host owner. Verify an appropriate property in Google Search Console and Bing Webmaster Tools, submit the sitemap, inspect representative EN and pt-BR URLs, and monitor excluded pages, crawl errors, selected canonicals, and localized variants. Do not claim indexing until those services provide evidence.
 
 ## External dependencies and limitations
 

@@ -8,7 +8,7 @@
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
 [![License](https://img.shields.io/github/license/rodri-oliveira-dev/adr-guard)](LICENSE)
 
-[English](README.md) · [Portal de documentação](https://rodri-oliveira-dev.github.io/adr-guard/pt-br/) · [Documentação em Markdown](docs/index.pt-BR.md) · [Changelog](CHANGELOG.md) · [Acessibilidade](ACCESSIBILITY.md#português-brasil)
+[English](README.md) · [Portal de documentação](https://rodrioliveira.com/adr-guard/pt-br/) · [Documentação em Markdown](docs/index.pt-BR.md) · [Changelog](CHANGELOG.md) · [Acessibilidade](ACCESSIBILITY.md#português-brasil)
 
 **Entenda decisões arquiteturais. Registre a justificativa. Preserve um histórico confiável.**
 
@@ -121,7 +121,7 @@ A [extensão ADR Guard para VS Code publicada](https://marketplace.visualstudio.
 
 ![Listagem visual do ADR Guard no Extension Development Host do VS Code](website/public/images/vscode/adr-list.png)
 
-Consulte o [código-fonte e guia de instalação da extensão](extensions/vscode/README.pt-BR.md) e o [Guia Visual do VS Code](https://rodri-oliveira-dev.github.io/adr-guard/pt-br/product/vscode-visual-guide/) no portal para o passo a passo completo da interface.
+Consulte o [código-fonte e guia de instalação da extensão](extensions/vscode/README.pt-BR.md) e o [Guia Visual do VS Code](https://rodrioliveira.com/adr-guard/pt-br/product/vscode-visual-guide/) no portal para o passo a passo completo da interface.
 
 A criação e a edição estruturadas de ADRs estão implementadas para clientes visuais confiáveis, como a extensão VS Code. Uma CLI compatível da linha 1.7.0 expõe `new <diretório> --form` e `edit <arquivo> --form` como contratos JSON versionados por stdin/stdout; eles não são formulários interativos do terminal. O fluxo tradicional `new --title` continua sendo o caminho voltado a pessoas na linha de comando, inclusive para templates personalizados com restrições. Consulte o [guia de criação](docs/creation.pt-BR.md), a [referência dos contratos da CLI](docs/cli-reference.pt-BR.md) e o [guia da extensão](extensions/vscode/README.pt-BR.md). Confirme que as versões da CLI e da extensão que oferecem os formulários visuais foram publicadas antes de depender delas.
 

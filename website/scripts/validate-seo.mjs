@@ -2,8 +2,10 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { relative, resolve, sep } from 'node:path';
 
 const dist = resolve(import.meta.dirname, '../dist');
-const site = 'https://rodri-oliveira-dev.github.io';
+const site = 'https://rodrioliveira.com';
 const basePath = '/adr-guard/';
+const portal = `${site}${basePath}`;
+const socialImage = `${portal}social-preview-v2.png`;
 const failures = [];
 const pages = [];
 
@@ -80,6 +82,11 @@ for (const file of pages) {
     if (matches.length !== 1 || !matches[0].content) fail(file, `expected one non-empty ${value}, found ${matches.length}`);
   }
 
+  for (const [key, name, value] of [['property', 'og:url', expectedUrl], ['property', 'og:image', socialImage], ['name', 'twitter:image', socialImage]]) {
+    const matches = meta(html, key, name);
+    if (matches.length !== 1 || matches[0].content !== value) fail(file, `${name} must be ${value}`);
+  }
+
   for (const entry of [...tags(html, 'a'), ...tags(html, 'link'), ...tags(html, 'script'), ...tags(html, 'img')]) {
     const target = entry.href ?? entry.src;
     if (target?.startsWith('/') && !target.startsWith(basePath)) fail(file, `root-relative URL escapes base path: ${target}`);
@@ -102,6 +109,26 @@ for (const file of pages) {
         const graph = JSON.parse(scripts[0][1])['@graph'];
         const types = new Set(graph.flatMap((item) => Array.isArray(item['@type']) ? item['@type'] : [item['@type']]));
         for (const type of ['WebSite', 'SoftwareApplication']) if (!types.has(type)) fail(file, `JSON-LD missing ${type}`);
+        const node = (type) => graph.find((item) => [].concat(item['@type']).includes(type));
+        for (const [type, id] of [['WebSite', 'website'], ['SoftwareApplication', 'software']]) {
+          const item = node(type);
+          if (item?.url !== portal || item?.['@id'] !== `${portal}#${id}`) fail(file, `invalid JSON-LD ${type} URL or ID`);
+        }
+        const article = node('TechArticle');
+        const breadcrumb = node('BreadcrumbList');
+        if (article || breadcrumb) {
+          const home = isPortuguese ? `${portal}pt-br/` : portal;
+          const items = breadcrumb?.itemListElement;
+          const section = expectedUrl.slice(home.length).split('/')[0];
+          if (article?.url !== expectedUrl || article?.['@id'] !== `${expectedUrl}#article` ||
+              article?.image !== socialImage || article?.author?.url !== `${site}/` ||
+              article?.author?.['@id'] !== `${site}/#person` ||
+              article?.isPartOf?.['@id'] !== `${portal}#website` ||
+              article?.about?.['@id'] !== `${portal}#software`) fail(file, 'invalid JSON-LD article or author URLs');
+          if (breadcrumb?.['@id'] !== `${expectedUrl}#breadcrumb` || !Array.isArray(items) ||
+              ![2, 3].includes(items.length) || items[0]?.item !== home || items.at(-1)?.item !== expectedUrl ||
+              (items.length === 3 && items[1]?.item !== `${home}${section}/`)) fail(file, 'invalid localized breadcrumb URLs');
+        }
         if (route !== basePath && route !== `${basePath}pt-br/`) {
           for (const type of ['TechArticle', 'BreadcrumbList']) if (!types.has(type)) fail(file, `JSON-LD missing ${type}`);
         }

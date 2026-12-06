@@ -59,6 +59,6 @@ Keep validator-compatible source ADRs in `docs/examples/`, where repository test
 
 `.github/workflows/documentation-portal.yml` validates pull requests that affect the portal and deploys only after a matching push reaches `main` (or a manual run). In repository **Settings → Pages**, set the source to **GitHub Actions** once. The planned URL is:
 
-`https://rodri-oliveira-dev.github.io/adr-guard/`
+`https://rodrioliveira.com/adr-guard/`
 
 Do not report the portal as published until the Pages deployment job succeeds and returns that URL.

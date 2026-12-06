@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rodri-oliveira-dev.github.io/adr-guard/sitemap-index.xml
+Sitemap: https://rodrioliveira.com/adr-guard/sitemap-index.xml

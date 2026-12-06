@@ -5,7 +5,7 @@ import starlight from '@astrojs/starlight';
 const repository = 'https://github.com/rodri-oliveira-dev/adr-guard';
 
 export default defineConfig({
-  site: 'https://rodri-oliveira-dev.github.io',
+  site: 'https://rodrioliveira.com',
   base: '/adr-guard',
   trailingSlash: 'always',
   integrations: [
