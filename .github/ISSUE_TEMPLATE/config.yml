@@ -7,5 +7,5 @@ contact_links:
     url: https://github.com/rodri-oliveira-dev/adr-guard/blob/main/SECURITY.md
     about: Report vulnerabilities privately. Do not disclose exploit details in a public issue.
   - name: ADR Guard documentation
-    url: https://rodri-oliveira-dev.github.io/adr-guard/
+    url: https://rodrioliveira.com/adr-guard/
     about: Browse the guides, component references, and examples before opening an issue.
