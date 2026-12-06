@@ -7,7 +7,7 @@ body:
       value: |
         Explain the user problem before proposing an implementation.
         ADR Guard validates documented decisions; it does not approve architecture or infer compliance without evidence.
-        Check existing issues and [documentation](https://rodri-oliveira-dev.github.io/adr-guard/) before filing.
+        Check existing issues and [documentation](https://rodrioliveira.com/adr-guard/) before filing.
   - type: checkboxes
     id: existing
     attributes:
