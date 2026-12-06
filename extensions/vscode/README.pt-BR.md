@@ -47,7 +47,7 @@ As imagens abaixo documentam a interface visual introduzida antes e preservada p
 
 ![Configurações do ADR Guard para idioma, diretório do repositório e formato de ADR](https://raw.githubusercontent.com/rodri-oliveira-dev/adr-guard/main/website/public/images/vscode/adr-settings.png)
 
-O [Guia Visual do VS Code](https://rodri-oliveira-dev.github.io/adr-guard/pt-br/product/vscode-visual-guide/) no portal cobre Explorer, filtros, criação Minimal e Extended, prévia Markdown, edição segura contra alterações externas, configurações de validação, integração com a CLI e diagnósticos em Problems.
+O [Guia Visual do VS Code](https://rodrioliveira.com/adr-guard/pt-br/product/vscode-visual-guide/) no portal cobre Explorer, filtros, criação Minimal e Extended, prévia Markdown, edição segura contra alterações externas, configurações de validação, integração com a CLI e diagnósticos em Problems.
 
 ## Requisitos e instalação
 
