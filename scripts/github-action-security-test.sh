@@ -80,7 +80,8 @@ grep -Eq '^# \.NET Runtime 10\.0\.15, Alpine 3\.24' "${ROOT_DIR}/Dockerfile"
 grep -Eq '^FROM mcr\.microsoft\.com/dotnet/sdk@sha256:[a-f0-9]{64} AS build' "${ROOT_DIR}/Dockerfile"
 grep -Eq '^FROM mcr\.microsoft\.com/dotnet/runtime@sha256:[a-f0-9]{64} AS final' "${ROOT_DIR}/Dockerfile"
 # Security-patched packages are validated by the container smoke and Trivy CI checks.
-grep -Fxq 'RUN apk add --no-cache --upgrade git zlib' "${ROOT_DIR}/Dockerfile"
+grep -Fxq 'RUN apk upgrade --no-cache \' "${ROOT_DIR}/Dockerfile"
+grep -Fxq '    && apk add --no-cache git' "${ROOT_DIR}/Dockerfile"
 grep -Fq 'USER $APP_UID' "${ROOT_DIR}/Dockerfile"
 
 if grep -Eq '(^|[[:space:]])draft([[:space:]]|$)' "${ROOT_DIR}/action.yml"; then
