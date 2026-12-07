@@ -27,6 +27,10 @@ updates:
     cooldown:
       default-days: 7
     rebase-strategy: "auto"
+    # Major SDK upgrades require coordinated updates to the verified container pins.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
