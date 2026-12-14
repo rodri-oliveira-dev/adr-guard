@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 
-# .NET SDK 10.0.404, Alpine 3.24 (alpine3.24 image digest).
+# .NET SDK 10.0.405, Alpine 3.24 (alpine3.24 image digest).
 # The FROM reference is digest-only to keep the immutable pin and comply with Sonar.
-FROM mcr.microsoft.com/dotnet/sdk@sha256:0294f285d062afacc8b5f6d7febb0cd4ee879320e5585fa15f2f4ebf1feb9ba7 AS build
+FROM mcr.microsoft.com/dotnet/sdk@sha256:044eb0d119adb0b9f8a2a9ad039742d61aa70ff17a8e9d67648464250da0193e AS build
 WORKDIR /src
 
 COPY global.json Directory.Build.props Directory.Packages.props ./
@@ -21,8 +21,8 @@ RUN dotnet publish src/AdrGuard/AdrGuard.csproj \
     --no-self-contained \
     /p:UseAppHost=true
 
-# .NET Runtime 10.0.15, Alpine 3.24 (verified alpine3.24 image digest).
-FROM mcr.microsoft.com/dotnet/runtime@sha256:7518aaad9e4328001518006a7e8b3fcf6ce8f8816355574f7264c1fa0a0ce188 AS final
+# .NET Runtime 10.0.16, Alpine 3.24 (verified alpine3.24 image digest).
+FROM mcr.microsoft.com/dotnet/runtime@sha256:38a23567ebfee147f276c2bca135aaef63899ac076bfd304222803bbcba5f896 AS final
 WORKDIR /workspace
 
 # Impact analysis invokes the bounded local Git CLI. The runtime remains
