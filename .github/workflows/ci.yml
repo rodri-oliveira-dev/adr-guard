@@ -223,6 +223,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Resolve patched Microsoft base image digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for image in mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.24 mcr.microsoft.com/dotnet/runtime:10.0.16-alpine3.24; do
+            echo "${image}"
+            docker buildx imagetools inspect "${image}"
+          done
+
       - name: Build container image
         run: docker build --pull --tag adr-guard:ci .
 
