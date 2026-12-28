@@ -390,7 +390,7 @@
     "c8": "10.1.3",
     "esbuild": "0.28.2",
     "eslint": "10.0.1",
-    "linkedom": "0.18.12",
+    "linkedom": "0.18.15",
     "typescript": "5.9.3",
     "typescript-eslint": "8.71.1"
   },
@@ -402,6 +402,10 @@
     "glob": "14.0.6",
     "minimatch": "11.0.10",
     "cross-spawn": "7.1.1",
-    "css-what": "8.1.0"
+    "css-what": "8.1.0",
+    "parse5": "8.1.1",
+    "linkedom": {
+      "htmlparser2": "12.0.0"
+    }
   }
 }
