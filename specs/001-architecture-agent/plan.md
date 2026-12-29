@@ -112,9 +112,9 @@ sequenceDiagram
     CLI-->>Agent: Markdown + destino provisório
     Agent-->>Pessoa: preview + efeitos + riscos + fingerprint
     Pessoa->>Agent: create <fingerprint>
-    Agent->>CLI: repreview; depois operation=create
+    Agent->>CLI: repreview#59; depois operation=create
     CLI-->>Agent: written:true + path
-    Agent-->>Pessoa: resultado real; status continua Proposed
+    Agent-->>Pessoa: resultado real#59; status continua Proposed
 ```
 
 ## Estratégia de compatibilidade
