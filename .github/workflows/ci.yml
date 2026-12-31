@@ -162,6 +162,19 @@ jobs:
           path: artifacts/package/*.nupkg
           if-no-files-found: error
 
+  mermaid:
+    name: Mermaid diagrams parse
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check Mermaid diagrams
+        uses: jasonworden/mermaid-lint-action@ffa53876a81c77e956ebc74e7062bae3bf782faa # v1.10.0
+
   mcp-macos-git-path-regression:
     name: MCP macOS Git path regression
     runs-on: macos-15
